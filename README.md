@@ -39,7 +39,6 @@ PMO·감리 제출, 발주처 산출물, 사내 명세 공유에 그대로 쓸 �
 ## 🚀 시작하기
 
 ```bash
-cd app
 npm install
 npm run dev
 ```
@@ -63,26 +62,25 @@ npm run dev
 ## 📁 프로젝트 구조
 
 ```
-spexel/
-└── app/                          ← Next.js 프로젝트 루트
-    ├── app/                      ← App Router 페이지
-    │   ├── page.tsx                  업로드 (랜딩)
-    │   ├── templates/page.tsx        템플릿 선택
-    │   └── preview/page.tsx          미리보기 + 다운로드
-    ├── components/               ← TopBar, StepBar, Footer, EmptyState
-    ├── lib/
-    │   ├── parse.ts                  OpenAPI 파서
-    │   ├── templates.ts              Template 메타 + Theme 토큰 정의
-    │   ├── store.ts                  Zustand 스토어
-    │   ├── types.ts                  공유 타입
-    │   ├── sample-petstore.ts        데모 OpenAPI (다양한 패턴 포함)
-    │   └── excel/
-    │       ├── shared.ts             테마 인지 헬퍼 (putBody, setHeaderRow 등)
-    │       ├── standard.ts           메인 빌더 + 6개 시트 sub-builder
-    │       ├── minimal.ts            5시트만 호출 (Standard 재사용)
-    │       ├── dev-dark.ts           영문 시트명으로 Standard 재사용
-    │       └── index.ts              templateId 디스패처
-    └── scripts/                  ← 파서 검증 / xlsx 덤프 스크립트
+spexel/                           ← Next.js 프로젝트 루트
+├── app/                          ← App Router 페이지
+│   ├── page.tsx                      업로드 (랜딩)
+│   ├── templates/page.tsx            템플릿 선택
+│   └── preview/page.tsx              미리보기 + 다운로드
+├── components/                   ← TopBar, StepBar, Footer, EmptyState
+├── lib/
+│   ├── parse.ts                      OpenAPI 파서
+│   ├── templates.ts                  Template 메타 + Theme 토큰 정의
+│   ├── store.ts                      Zustand 스토어
+│   ├── types.ts                      공유 타입
+│   ├── sample-petstore.ts            데모 OpenAPI (다양한 패턴 포함)
+│   └── excel/
+│       ├── shared.ts                 테마 인지 헬퍼 (putBody, setHeaderRow 등)
+│       ├── standard.ts               메인 빌더 + 6개 시트 sub-builder
+│       ├── minimal.ts                5시트만 호출 (Standard 재사용)
+│       ├── dev-dark.ts               영문 시트명으로 Standard 재사용
+│       └── index.ts                  templateId 디스패처
+└── scripts/                      ← 파서 검증 / xlsx 덤프 스크립트
 ```
 
 ## 🧪 데모 OpenAPI
