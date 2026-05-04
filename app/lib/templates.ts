@@ -1,0 +1,107 @@
+import type { Template, TemplateTheme } from "./types";
+
+const STANDARD_THEME: TemplateTheme = {
+  font: "맑은 고딕",
+  fontMono: "Consolas",
+  headerFill: "D5E8DC",
+  headerColor: "1F2730",
+  cellBg: "FFFFFF",
+  cellColor: "1F2730",
+  zebraFill: "F2F8F4",
+  cellBorder: "D0CECC",
+  headerBorder: "B5B3B0",
+  groupHeaderBg: "2A323D",
+  groupHeaderFg: "FFFFFF",
+  brandBar: null,
+  showRowNumbers: true,
+  showColumnLetters: true,
+  borderStyle: "solid",
+  headerStyle: "filled",
+  cellPadding: 8,
+  rowHeight: 24,
+  zebra: true,
+};
+
+const MINIMAL_THEME: TemplateTheme = {
+  font: "Pretendard",
+  fontMono: "Consolas",
+  headerFill: "FFFFFF",
+  headerColor: "1A1A1A",
+  cellBg: "FFFFFF",
+  cellColor: "1A1A1A",
+  zebraFill: "FAFAFA",
+  cellBorder: "E5E5E5",
+  headerBorder: "1A1A1A",
+  groupHeaderBg: "F0F0F0",
+  groupHeaderFg: "1A1A1A",
+  brandBar: null,
+  showRowNumbers: false,
+  showColumnLetters: false,
+  borderStyle: "dashed",
+  headerStyle: "underline",
+  cellPadding: 14,
+  rowHeight: 32,
+  zebra: false,
+};
+
+const DEV_DARK_THEME: TemplateTheme = {
+  font: "Consolas",
+  fontMono: "Consolas",
+  headerFill: "2A323D",
+  headerColor: "E5E9F0",
+  cellBg: "1A2129",
+  cellColor: "E5E9F0",
+  zebraFill: "1F2730",
+  cellBorder: "3A4452",
+  headerBorder: "5C6675",
+  groupHeaderBg: "0F1419",
+  groupHeaderFg: "7DD3A8",
+  brandBar: { color: "7DD3A8", height: 6 },
+  showRowNumbers: true,
+  showColumnLetters: true,
+  borderStyle: "solid",
+  headerStyle: "filled",
+  cellPadding: 10,
+  rowHeight: 26,
+  zebra: true,
+};
+
+export const TEMPLATES: Template[] = [
+  {
+    id: "standard",
+    name: "Standard",
+    code: "STD-01",
+    sheets: 6,
+    sheetList: ["표지", "개정이력", "용어정의", "API 목록", "API 상세", "공통 응답코드"],
+    label: "기본",
+    labelKind: "primary",
+    desc: "한국 SI 환경에서 두루 쓰이는 표준 양식. 차분한 녹색 톤과 6시트 구성",
+    theme: STANDARD_THEME,
+  },
+  {
+    id: "minimal",
+    name: "Minimal",
+    code: "MIN-01",
+    sheets: 5,
+    sheetList: ["표지", "개정이력", "API 목록", "API 상세", "공통 응답코드"],
+    label: "미니멀",
+    labelKind: "muted",
+    desc: "회색조 + 얇은 보더의 가벼운 양식. 외부 파트너 공유나 빠른 검토에 적합",
+    theme: MINIMAL_THEME,
+  },
+  {
+    id: "dev-dark",
+    name: "Dev Dark",
+    code: "DEV-01",
+    sheets: 5,
+    sheetList: ["Overview", "Endpoints", "Details", "Schemas", "Errors"],
+    label: "개발자",
+    labelKind: "warn",
+    desc: "다크 헤더 + 모노스페이스 + 영문 시트. README 같은 개발자 내부 문서 톤",
+    theme: DEV_DARK_THEME,
+  },
+];
+
+export function getTemplate(id: string | undefined): Template {
+  return TEMPLATES.find((t) => t.id === id) ?? TEMPLATES[0];
+}
